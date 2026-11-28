@@ -36,7 +36,7 @@ if vim.fn.executable(launcher) == 0 then
 end
 
 -- The official launcher handles the platform, Java version and launcher JAR.
-local cmd = { launcher, "-data", workspace_dir, "-configuration", workspace_dir .. "/config" }
+local cmd = { "mise", "exec", "java@temurin-25", "--", launcher, "-data", workspace_dir }
 local lombok = mason_path .. "/packages/jdtls/lombok.jar"
 if vim.fn.filereadable(lombok) == 1 then
   table.insert(cmd, "--jvm-arg=-javaagent:" .. lombok)

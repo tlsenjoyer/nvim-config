@@ -11,8 +11,8 @@ keybindings.
 ## Java
 
 Open a `.java` file and let JDT LS finish importing/indexing the project. Mason
-installs `jdtls` and `google-java-format`; the server launcher requires Java 21+
-and Python 3.9+. This machine already has Java 25 and Python installed.
+installs `jdtls` and `google-java-format`; jdtls runs on Java 25 through `mise`,
+independently of the JDK selected by each project.
 
 Project detection starts at the file and recognizes Maven, Gradle (including
 Kotlin build scripts), Eclipse and Git projects. A standalone file uses its own
@@ -71,8 +71,8 @@ You can also run `:MasonInstall jdtls` if the server is absent.
 The project `hw-2-oop-polishedblades` currently uses Gradle 9.0.0 with the system
 Java 25. [Gradle supports Java 25 starting with 9.1.0](https://docs.gradle.org/current/userguide/compatibility.html#java_runtime).
 For that project, upgrade its Gradle wrapper to 9.1+ or run Neovim with a
-compatible JDK (for example Java 21 via `JAVA_HOME`). The JDT LS launcher honors
-`JAVA_HOME`. Failed build imports can prevent project completion and navigation.
+compatible Gradle JVM (for example Java 21 via `org.gradle.java.home`). Failed
+build imports can prevent project completion and navigation.
 
 Optional next addition: Java debugging and running individual JUnit tests through
 `nvim-dap`, `java-debug-adapter` and `java-test` (not configured here).
